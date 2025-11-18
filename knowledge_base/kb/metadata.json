@@ -1,0 +1,20 @@
+{
+  "total_entries": 17326,
+  "embedding_dim": 384,
+  "model": "all-MiniLM-L6-v2",
+  "gpu_used": false,
+  "types": {
+    "skill": 13939,
+    "ability": 51,
+    "knowledge": 26,
+    "tech_skill": 135,
+    "occupation": 3039,
+    "education": 6,
+    "skill_onet": 34,
+    "jd": 96
+  },
+  "relations": {
+    "occupation_skills": 129004,
+    "related_occupations": 18460
+  }
+}
