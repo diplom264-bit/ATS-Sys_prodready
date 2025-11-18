@@ -227,15 +227,7 @@ def create_docx_report(resume_data: Dict, analysis_data: Dict, output_path: str)
     
     doc.add_paragraph()
     
-    # AI-Generated Personalized Recommendations (SECOND - Most Actionable)
-    doc.add_heading('Personalized Recommendations', 1)
-    personalized_recs = generate_personalized_recommendations(resume_data, analysis_data)
-    for rec in personalized_recs:
-        doc.add_paragraph(rec, style='List Bullet')
-    
-    doc.add_paragraph()
-    
-    # AI-Generated Report (THIRD)
+    # AI-Generated Report (SECOND)
     doc.add_heading('AI-Generated Insights', 1)
     resume_text = analysis_data.get('_resume_text', '')
     jd_text = analysis_data.get('_jd_text', '')
@@ -345,6 +337,12 @@ def create_docx_report(resume_data: Dict, analysis_data: Dict, output_path: str)
     score_table.cell(0, 1).text = f"{analysis_data.get('final_score', 0)}/100"
     score_table.cell(1, 0).text = 'Grade'
     score_table.cell(1, 1).text = analysis_data.get('grade', 'N/A')
+    
+    # AI-Generated Personalized Recommendations (LAST)
+    doc.add_heading('Personalized Recommendations', 1)
+    personalized_recs = generate_personalized_recommendations(resume_data, analysis_data)
+    for rec in personalized_recs:
+        doc.add_paragraph(rec, style='List Bullet')
     
     # Footer
     doc.add_paragraph()
