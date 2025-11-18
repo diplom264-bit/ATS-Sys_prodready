@@ -110,6 +110,10 @@ class DatabaseManager:
             cursor.execute("ALTER TABLE resumes ADD COLUMN file_hash TEXT")
         except:
             pass
+        try:
+            cursor.execute("ALTER TABLE resumes ADD COLUMN report_path TEXT")
+        except:
+            pass
         
         conn.commit()
         conn.close()

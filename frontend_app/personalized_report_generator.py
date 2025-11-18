@@ -125,7 +125,7 @@ Be specific, actionable, and professional. Each recommendation should be 2-3 sen
         response = requests.post(
             'http://localhost:11434/api/generate',
             json={
-                'model': 'llama2:3b',
+                'model': 'llama3.2:3b',
                 'prompt': prompt,
                 'stream': False,
                 'options': {'temperature': 0.7, 'top_p': 0.9}
